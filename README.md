@@ -31,6 +31,12 @@ MP3 Library scans your music folders, reads the ID3 tags and embedded cover art,
 - **Sign-in**: one username and password, sessions that survive a restart, and a lockout after 10 wrong passwords in 15 minutes. A rotating mosaic of your artist photos and covers sits behind the sign-in page.
 - **Health check**: `GET /healthz` for Docker, Portainer and uptime monitors.
 
+## 🖼️ Screenshots
+
+![The Tracks tab playing a made-up song, with the Now Playing queue beside it](docs/screenshots/main.png)
+
+![The Albums tab showing cover art for made-up albums](docs/screenshots/second.png)
+
 ## 📋 Requirements
 
 - Docker with Docker Compose v2 (Docker Desktop on Windows, or Docker Engine on Linux or a NAS)
