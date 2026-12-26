@@ -15,6 +15,8 @@ restarted at v1.00; earlier changes are in [docs/HISTORY-before-1.00.md](docs/HI
 
 ### Changed
 - Slimmer scrollbars, in the app's own colours.
+- On narrow windows, the Now Playing list no longer covers the buttons at the top (Help, About
+  and Sign out when the top bar runs onto two rows).
 - Uses Node.js 24, the current long-term version (was 22).
 - The app now runs as an ordinary user (`node`, uid 1000) instead of root. When it starts, it
   makes the data folder belong to that user, so your existing database keeps working. To run as

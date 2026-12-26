@@ -125,6 +125,17 @@
     if (e.key === 'Escape' && !el('aboutModal').hidden) el('aboutModal').hidden = true;
   });
 
+  // ---------- Top bar height ----------
+  // The Now Playing panel sits just below the top bar. The bar wraps onto more rows on narrow
+  // windows, so its real height goes in --topbar-h whenever it changes.
+  const topbar = document.querySelector('.topbar');
+  const setTopbarHeight = () => {
+    document.documentElement.style.setProperty('--topbar-h', `${topbar.offsetHeight}px`);
+  };
+  setTopbarHeight();
+  if (window.ResizeObserver) new ResizeObserver(setTopbarHeight).observe(topbar);
+  else window.addEventListener('resize', setTopbarHeight);
+
   // ---------- Look and Help ----------
   // look.js has already set data-look before the page drew; this keeps the box in step and saves
   // a new choice for this browser.

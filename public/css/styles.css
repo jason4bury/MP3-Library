@@ -123,7 +123,7 @@ button {
 .search-suggestions .sg-sub { color: var(--muted); font-size: 0.78rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .search-suggestions .sg-empty { padding: 10px 8px; color: var(--muted); font-size: 0.85rem; }
 
-.topbar-actions { display: flex; align-items: center; gap: 8px; }
+.topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .btn-ghost {
   background: transparent; border: 1px solid var(--border); color: var(--text);
   padding: 7px 12px; border-radius: 8px; font-size: 0.85rem;
@@ -422,7 +422,9 @@ main { flex: 1; padding: 16px 20px; overflow-x: auto; }
    position the main content is in. Minimizing (see .minimized below) collapses it down to just
    its header bar rather than hiding it — it never fully disappears. */
 .now-playing-panel {
-  position: fixed; top: 64px; right: 16px; bottom: 90px; width: 300px;
+  /* --topbar-h is the top bar's real height, set by app.js (it grows when the bar wraps onto a
+     second row on narrow windows), so the panel never covers the bar's buttons. */
+  position: fixed; top: calc(var(--topbar-h, 52px) + 12px); right: 16px; bottom: 90px; width: 300px;
   background: var(--bg-alt); border: 1px solid var(--border); border-radius: 12px;
   box-shadow: 0 8px 24px rgba(0,0,0,0.4); z-index: 25;
   display: flex; flex-direction: column; overflow: hidden;
@@ -757,7 +759,7 @@ main { flex: 1; padding: 16px 20px; overflow-x: auto; }
   .tabs { order: 3; width: 100%; }
   /* The topbar can wrap to several rows at this width, so the panel needs more headroom than
      the desktop 64px to clear it. */
-  .now-playing-panel { top: 132px; right: 8px; left: 8px; width: auto; }
+  .now-playing-panel { top: calc(var(--topbar-h, 120px) + 12px); right: 8px; left: 8px; width: auto; }
   /* The panel goes full-width at this size, so it sits above content rather than beside it —
      the reflow padding used at wider widths would just waste space here. */
   .filters,
