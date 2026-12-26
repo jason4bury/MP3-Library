@@ -7,6 +7,20 @@ restarted at v1.00; earlier changes are in [docs/HISTORY-before-1.00.md](docs/HI
 
 ## [Unreleased]
 
+## [1.04] - 2026-12-26
+
+### Added
+- A **Help** page that explains each tab and button.
+- **Look** in the top bar: Dark (the usual look), Light, or Follow Windows. Your browser remembers it.
+
+### Changed
+- Slimmer scrollbars, in the app's own colours.
+- Uses Node.js 24, the current long-term version (was 22).
+- The app now runs as an ordinary user (`node`, uid 1000) instead of root. When it starts, it
+  makes the data folder belong to that user, so your existing database keeps working. To run as
+  your own user instead, set `PUID` and `PGID` in `.env`. If that user can't use the
+  data folder or read your music, the app runs as root as before and its log says why.
+
 ## [1.03] - 2026-11-17
 
 ### Changed

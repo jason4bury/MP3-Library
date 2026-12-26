@@ -125,6 +125,23 @@
     if (e.key === 'Escape' && !el('aboutModal').hidden) el('aboutModal').hidden = true;
   });
 
+  // ---------- Look and Help ----------
+  // look.js has already set data-look before the page drew; this keeps the box in step and saves
+  // a new choice for this browser.
+  el('lookSel').value = document.documentElement.getAttribute('data-look') || 'dark';
+  el('lookSel').addEventListener('change', () => {
+    const v = el('lookSel').value;
+    document.documentElement.setAttribute('data-look', v);
+    try { localStorage.setItem('mp3library.look', v); } catch { /* storage blocked: just this visit */ }
+  });
+
+  el('helpBtn').addEventListener('click', () => { el('helpModal').hidden = false; });
+  el('helpCloseBtn').addEventListener('click', () => { el('helpModal').hidden = true; });
+  el('helpModal').addEventListener('click', (e) => { if (e.target === el('helpModal')) el('helpModal').hidden = true; });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !el('helpModal').hidden) el('helpModal').hidden = true;
+  });
+
   // ---------- Settings (Last.fm scrobbling + crossfade) ----------
   // crossfadeSettings is read by the playback engine further down (see "Gapless crossfade
   // (optional)" in the Player section) — it's just plain state here, off by default, persisted

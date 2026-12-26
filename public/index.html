@@ -6,6 +6,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>MP3 Library</title>
+<script src="/look.js"></script>
 <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
@@ -32,6 +33,14 @@
       <button id="scanBtn" class="btn-ghost" title="Rescan music library">Rescan</button>
       <button id="backupBtn" class="btn-ghost" title="Download a backup of the library database">⬇ Backup</button>
       <button id="settingsBtn" class="btn-ghost" title="Settings">⚙ Settings</button>
+      <label class="look-label" title="Light or dark look">Look
+        <select id="lookSel" aria-label="Look">
+          <option value="dark">Dark</option>
+          <option value="light">Light</option>
+          <option value="system">Follow Windows</option>
+        </select>
+      </label>
+      <button id="helpBtn" class="btn-ghost" title="How to use MP3 Library">Help</button>
       <button id="aboutBtn" class="btn-ghost" title="About this app">About</button>
       <button id="logoutBtn" class="btn-ghost" title="Sign out">Sign out</button>
     </div>
@@ -334,6 +343,48 @@
 
       <div class="modal-actions">
         <button id="settingsCloseBtn" class="btn-primary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Help modal -->
+  <div id="helpModal" class="modal-overlay" hidden>
+    <div class="modal-box help-box">
+      <div class="modal-title">Help</div>
+      <div class="help-content">
+        <p>MP3 Library reads the tags and cover art of the MP3s in your music folders and keeps them in its own database, so you can search, browse and play them from any browser. It never changes your music files.</p>
+
+        <h3>The tabs</h3>
+        <ul>
+          <li><b>Tracks</b>: every song. Click a column heading to sort by it. Use the search box and the boxes under the top bar to narrow the list; <b>Clear</b> shows everything again.</li>
+          <li><b>Artists</b> and <b>Albums</b>: pictures of each one. Click one to see its albums and songs (and a Last.fm biography, if a Last.fm key is set).</li>
+          <li><b>Playlists</b>: your own playlists, smart playlists that keep themselves up to date from a search, and one-click playlists by artist, genre, year or decade. You can import and export .m3u files.</li>
+          <li><b>Health</b>: songs with missing tags or cover art, artists with no picture, files that couldn't be read, and possible duplicates.</li>
+          <li><b>Stats</b>: totals, and your music by decade, year, genre, artist and album.</li>
+          <li><b>History</b>: everything you've played, a recap of the last 7 days, and "On this day" from earlier years.</li>
+        </ul>
+
+        <h3>Playing music</h3>
+        <ul>
+          <li>Click <b>▶</b> on a song to play it. Clicking anywhere else on a row only selects it.</li>
+          <li><b>+</b> next to a song adds it to a playlist. Tick several songs to add them all at once.</li>
+          <li><b>♡</b> makes a song a favourite; <b>♡ Favorites</b> shows only your favourites.</li>
+          <li><b>🔀 Shuffle All</b> plays everything in a random order. <b>🌱 Rediscover</b> plays songs you haven't heard for a while, or ever.</li>
+          <li>The Now Playing list shows what's coming next. Drag songs to change the order, or remove them.</li>
+          <li>Keys (when you're not typing in a box): <b>Space</b> play or pause, <b>←</b> and <b>→</b> go back or forward 5 seconds, <b>↑</b> and <b>↓</b> change the volume.</li>
+        </ul>
+
+        <h3>The buttons at the top</h3>
+        <ul>
+          <li><b>Rescan</b> reads your music folders again, to pick up new, changed and removed songs. It only re-reads files that have changed.</li>
+          <li><b>⬇ Backup</b> saves a copy of the app's database (playlists, favourites, history). Keep it somewhere safe.</li>
+          <li><b>⚙ Settings</b>: connect Last.fm to scrobble what you play, and turn crossfade between songs on or off.</li>
+          <li><b>Look</b> switches between Dark (the usual look), Light, and Follow Windows. This browser remembers the choice.</li>
+          <li><b>Help</b> shows this page. <b>About</b> shows the version and a link to the source on GitHub. <b>Sign out</b> signs you out.</li>
+        </ul>
+      </div>
+      <div class="modal-actions">
+        <button id="helpCloseBtn" class="btn-primary">Close</button>
       </div>
     </div>
   </div>

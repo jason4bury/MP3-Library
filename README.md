@@ -6,9 +6,9 @@
 
 A self-hosted web app for searching, playing and organising your MP3 collection, run in Docker.
 
-![Version](https://img.shields.io/badge/version-v1.03-blue)
+![Version](https://img.shields.io/badge/version-v1.04-blue)
 ![Platform](https://img.shields.io/badge/platform-Docker-2496ED?logo=docker&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-22-339933?logo=nodedotjs&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-24-339933?logo=nodedotjs&logoColor=white)
 ![Licence](https://img.shields.io/badge/licence-MIT-green)
 ![Last commit](https://img.shields.io/github/last-commit/jason4bury/MP3-Library)
 
@@ -42,7 +42,7 @@ MP3 Library scans your music folders, reads the ID3 tags and embedded cover art,
 - Docker with Docker Compose v2 (Docker Desktop on Windows, or Docker Engine on Linux or a NAS)
 - Your music folders and artist pictures folder reachable from the Docker host
 - Optional: a free [Last.fm API account](https://www.last.fm/api/account/create) for artist info, Radio and scrobbling
-- To run without Docker: Node.js 22.12 or later
+- To run without Docker: Node.js 24 or later
 
 ## 📦 Installation
 
@@ -67,7 +67,7 @@ To use a different port on the host, change the first number in `"3000:3000"` in
 - **Rescan** in the top bar picks up new, changed and removed files. Progress shows next to it.
 - Click **▶** on a track to play it. Clicking elsewhere on a row never starts playback, so you can select, browse and open links safely.
 - **⬇ Backup** downloads the database as a `.db` file. Keep it somewhere other than the music disk. It holds your Last.fm session if you connected scrobbling, so keep it private.
-- **⚙ Settings** has Last.fm scrobbling and crossfade. **About** shows the version, licence and a link to this repository.
+- **⚙ Settings** has Last.fm scrobbling and crossfade. **Look** switches between Dark, Light and Follow Windows. **Help** explains each tab and button. **About** shows the version, licence and a link to this repository.
 
 ### If a scan finds no files
 
@@ -90,6 +90,7 @@ Your folders and the port are set in `docker-compose.yml`. The app settings live
 | `SESSION_SECRET` | Yes | Random string of 32+ characters that signs session cookies |
 | `LASTFM_API_KEY` | | Last.fm artist and album info, and similar-artist Radio |
 | `LASTFM_API_SECRET` | | With the key, lets you connect scrobbling in Settings |
+| `PUID`, `PGID` | | The user and group the app runs as in the container (default 1000, the image's `node` user), such as `1026` and `100` for a Synology user. The app makes its data folder belong to them when it starts; if they can't write to it or read the music, it runs as root and its log says so |
 
 The app refuses to start if the sign-in settings are missing or still the example values, and says which one in `docker compose logs mp3-library`.
 
@@ -99,6 +100,8 @@ The app refuses to start if the sign-in settings are missing or still the exampl
 
 The database (`library.db`: tracks, cover art, artist photos, playlists, favourites, history, Last.fm cache and sessions) is in the container's `/data` folder, which is the `mp3-library-data` Docker volume. To keep it in a folder instead, replace `mp3-library-data` in that volume line with a path such as `D:/Docker/mp3-library`. It survives rebuilds and updates. The app never writes to your music or pictures folders.
 
+The app runs as an ordinary user, not root: `node` (uid 1000, gid 1000). When the container starts, it hands the data folder to that user, so a folder made by an older version (which ran as root) keeps working. If that user can't write to the data folder or read the music, the app runs as root as before and its log says why. To run as your own user instead, for example on a Synology NAS, add `PUID` and `PGID` to `.env` (such as `PUID=1026` and `PGID=100`). Your music and pictures folders only need to be readable by that user.
+
 ### Putting it on the internet
 
 - Put it behind a reverse proxy with HTTPS (Nginx Proxy Manager, Caddy, Traefik, Synology) rather than forwarding the port from your router. The session cookie is marked secure automatically when the proxy forwards HTTPS.
@@ -107,7 +110,7 @@ The database (`library.db`: tracks, cover art, artist photos, playlists, favouri
 
 ### Running without Docker
 
-Install Node.js 22.12+, run `npm ci --omit=dev`, set `MUSIC_DIR`, `ARTIST_PICTURES_DIR` and `DATA_DIR` in `.env` to real paths on that machine (the Docker settings are then ignored) and start it with `npm start`. It listens on port 3000 unless `PORT` is set.
+Install Node.js 24 or later, run `npm ci --omit=dev`, set `MUSIC_DIR`, `ARTIST_PICTURES_DIR` and `DATA_DIR` in `.env` to real paths on that machine (the Docker settings are then ignored) and start it with `npm start`. It listens on port 3000 unless `PORT` is set.
 
 ### Project layout
 

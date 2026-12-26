@@ -17,6 +17,42 @@
   --warn: #e0a63c;
 }
 
+/* Light look: same layout and blue accent on pale colours. Chosen with Look (look.js). */
+:root[data-look="light"] {
+  color-scheme: light;
+  --bg: #f4f5f8;
+  --bg-alt: #ffffff;
+  --border: #d6d8e1;
+  --text: #1c1d24;
+  --muted: #5d5f6d;
+  --accent: #3d63e6;
+  --accent-hover: #2f52cc;
+  --danger: #cf3b3b;
+  --danger-hover: #b52e2e;
+  --good: #2c8456;
+  --warn: #9a6410;
+}
+/* Follow Windows: the light look when Windows (or the device) is set to light. */
+@media (prefers-color-scheme: light) {
+  :root[data-look="system"] {
+    color-scheme: light;
+    --bg: #f4f5f8;
+    --bg-alt: #ffffff;
+    --border: #d6d8e1;
+    --text: #1c1d24;
+    --muted: #5d5f6d;
+    --accent: #3d63e6;
+    --accent-hover: #2f52cc;
+    --danger: #cf3b3b;
+    --danger-hover: #b52e2e;
+    --good: #2c8456;
+    --warn: #9a6410;
+  }
+}
+
+/* Slim scrollbars, in the app's own colours. */
+html, * { scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+
 * { box-sizing: border-box; }
 
 html, body {
@@ -698,6 +734,18 @@ main { flex: 1; padding: 16px 20px; overflow-x: auto; }
 .about-content .about-credit { color: var(--muted); font-size: 0.78rem; margin-top: 12px; }
 .about-content .about-credit a { color: var(--accent); text-decoration: none; }
 .about-content .about-credit a:hover { text-decoration: underline; }
+
+/* Look and Help */
+.look-label { font-size: 0.8rem; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.look-label select {
+  background: var(--bg); color: var(--text); border: 1px solid var(--border);
+  border-radius: 8px; padding: 5px 8px; font-family: inherit; font-size: 0.85rem; width: auto;
+}
+#helpModal .modal-box { max-width: 620px; max-height: calc(100vh - 32px); display: flex; flex-direction: column; }
+.help-content { overflow-y: auto; font-size: 0.88rem; line-height: 1.55; margin-bottom: 14px; padding-right: 6px; }
+.help-content h3 { font-size: 0.85rem; margin: 14px 0 4px; color: var(--accent); }
+.help-content p, .help-content li { margin: 4px 0; }
+.help-content ul { padding-left: 20px; margin: 4px 0; }
 
 /* Responsive */
 @media (max-width: 640px) {
