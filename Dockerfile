@@ -1,4 +1,4 @@
-# MP3 Library v1.04. Build with: docker build -t jason4bury/mp3-library:1.04 .
+# MP3 Library v1.05. Build with: docker build -t jason4bury/mp3-library:1.05 .
 # Node.js is pinned to an exact version so every build is the same; bump it here on purpose.
 ARG NODE_IMAGE=node:24.24.0-bookworm-slim
 
@@ -15,7 +15,7 @@ RUN npm ci --omit=dev
 FROM ${NODE_IMAGE}
 LABEL org.opencontainers.image.title="MP3 Library" \
       org.opencontainers.image.description="Self-hosted web app for searching, playing and organising an MP3 collection" \
-      org.opencontainers.image.version="1.04" \
+      org.opencontainers.image.version="1.05" \
       org.opencontainers.image.source="https://github.com/jason4bury/MP3-Library" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.authors="Jason Rhodes"
